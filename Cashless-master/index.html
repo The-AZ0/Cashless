@@ -4,445 +4,334 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cashless Validator</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+:root {
+  --red: #c0392b;
+  --red-dark: #96281b;
+  --red-light: #fdf2f1;
+  --green: #1a9e5f;
+  --green-light: #e8f7ef;
+  --amber: #d97706;
+  --amber-light: #fffbeb;
+  --bg: #f2ede7;
+  --card: #ffffff;
+  --text: #1c1a18;
+  --muted: #7a6a58;
+  --border: #e0d6ca;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Space Grotesk', sans-serif;
+}
+ 
 body {
-  background: #f8f4ed;
+  background: var(--bg);
   min-height: 100vh;
-  font-family: 'Montserrat', sans-serif;
-  padding: 20px;
-}
-
-/* CARD */
-.card {
-  background: #fff;
-  border-radius: 24px;
-  max-width: 480px;
-  margin: 0 auto;
-  overflow: hidden;
-  box-shadow: 0 10px 50px rgba(120,40,20,0.12);
-}
-
-/* TABS */
-.tabs {
+  font-family: var(--sans);
   display: flex;
-  background: #f0e9df;
-}
-.tab {
-  flex: 1;
-  padding: 16px;
-  text-align: center;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-.tab.active {
-  background: #b42828;
-  color: white;
-}
-
-/* HEADER */
-.card-header {
-  background: #b42828;
-  padding: 20px 24px;
-  color: white;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.logo-box {
-  width: 48px; height: 48px;
-  background: white;
-  border-radius: 12px;
-  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
+  padding: 24px 16px;
+  color: var(--text);
 }
-.header-text h1 {
-  font-size: 18px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+ 
+.page-header {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
 }
-
-/* BODY */
-.card-body { padding: 28px 24px; }
-
-.form-label {
-  font-size: 11px; font-weight: 700;
-  color: #8c6640;
+ 
+.brand-mark {
+  width: 50px; height: 50px;
+  background: var(--red);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+ 
+.brand-text h1 {
+  font-size: 18px; font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text);
+}
+ 
+.brand-text p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+ 
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  width: 100%; max-width: 420px;
+  border: 1px solid var(--border);
+  padding: 28px 24px 22px;
+}
+ 
+.field-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  color: var(--muted);
   text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   display: block;
 }
-
-.input-wrap { position: relative; margin-bottom: 16px; }
-
-.input-wrap input {
-  width: 100%;
-  padding: 16px 16px 16px 50px;
-  border: 2px solid #e8d9c0;
-  border-radius: 16px;
-  font-family: 'DM Mono', monospace;
-  font-size: 18px;
-  letter-spacing: 2px;
-  outline: none;
-  transition: all 0.2s;
-}
-
-.input-wrap input:focus {
-  border-color: #b42828;
-  box-shadow: 0 0 0 4px rgba(180,40,40,0.1);
-}
-
+ 
+.input-wrap { position: relative; margin-bottom: 14px; }
+ 
 .input-icon {
   position: absolute;
-  left: 18px;
+  left: 16px;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 20px;
-  opacity: 0.5;
+  color: var(--muted);
+  pointer-events: none;
+  display: flex;
 }
-
-/* BUTTONS */
+ 
+input[type="text"] {
+  width: 100%;
+  padding: 16px 16px 16px 50px;
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  outline: none;
+  color: var(--text);
+  background: #fdfcfb;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  -webkit-appearance: none;
+}
+ 
+input[type="text"]:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 4px rgba(192,57,43,0.09);
+}
+ 
+input[type="text"]::placeholder {
+  color: #ccc0b4;
+  letter-spacing: 3px;
+  font-weight: 400;
+}
+ 
 .btn {
   width: 100%;
   padding: 16px;
   border: none;
-  border-radius: 16px;
+  border-radius: 14px;
+  font-family: var(--sans);
   font-weight: 700;
-  font-size: 15px;
+  font-size: 14px;
+  letter-spacing: 0.6px;
   text-transform: uppercase;
-  letter-spacing: 1px;
   cursor: pointer;
-  transition: all 0.2s;
-  margin-bottom: 12px;
+  transition: all 0.17s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--red);
+  color: #fff;
 }
-
-.btn-primary {
-  background: #b42828;
-  color: white;
-}
-
-.btn-primary:hover { background: #9c2020; transform: translateY(-2px); }
-
-.btn-secondary {
-  background: #f0e9df;
-  color: #6b4e2f;
-}
-
-/* RESULT */
+ 
+.btn:hover { background: var(--red-dark); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+ 
 #resultado {
-  margin-top: 20px;
-  border-radius: 16px;
-  padding: 18px;
-  display: none;
-  transition: all 0.4s;
+  margin-top: 18px;
+  border-radius: 14px;
+  padding: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.25s ease;
 }
-
-#resultado.show { display: block; animation: pop 0.4s; }
-
-@keyframes pop {
-  0% { transform: scale(0.95); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
+ 
+#resultado.show {
+  padding: 16px 18px;
+  max-height: 200px;
 }
-
-.valido { background: #e6f7ed; border: 2px solid #10b981; }
-.invalido { background: #feeaea; border: 2px solid #ef4444; }
-.warn { background: #fffbeb; border: 2px solid #f59e0b; }
-
+ 
+.res-valido   { background: var(--green-light); border: 2px solid #1a9e5f; }
+.res-invalido { background: var(--red-light);   border: 2px solid #e05c52; }
+.res-warn     { background: var(--amber-light);  border: 2px solid #f59e0b; }
+ 
 .res-header {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
+  gap: 9px;
   font-weight: 700;
-  font-size: 15px;
-}
-
-.res-msg {
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-/* ADMIN SECTION */
-.code-list {
-  max-height: 340px;
-  overflow-y: auto;
-  border: 1px solid #e8d9c0;
-  border-radius: 12px;
-  padding: 8px;
-  margin: 12px 0;
-  background: #fdfaf5;
-}
-
-.code-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 14px;
-  background: white;
-  margin-bottom: 6px;
-  border-radius: 10px;
-  border: 1px solid #f0e9df;
-}
-
-.total-info {
-  text-align: center;
   font-size: 13px;
-  color: #8c6640;
-  margin: 16px 0;
-  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
 }
-
-/* FOOTER */
-.card-footer {
-  padding: 14px 24px;
-  text-align: center;
+ 
+.res-code {
+  font-family: var(--mono);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  margin-bottom: 4px;
+}
+ 
+.res-sub { font-size: 13px; color: var(--muted); }
+ 
+.footer {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-size: 11px;
-  color: #a38a6b;
-  border-top: 1px solid #f0e9df;
+  color: var(--muted);
+}
+ 
+.total-pill {
+  background: #f2ede7;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+ 
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
 }
 </style>
 </head>
 <body>
-
-<div class="card">
-
-  <!-- TABS -->
-  <div class="tabs">
-    <div class="tab active" onclick="switchTab(0)" id="tab0">🔍 Validar Cashless</div>
-    <div class="tab" onclick="switchTab(1)" id="tab1">⚙️ Gestionar Códigos</div>
-  </div>
-
-  <div class="card-header">
-    <div class="logo-box">🦁</div>
-    <div class="header-text">
-      <h1>Cashless Validator</h1>
-    </div>
-  </div>
-
-  <!-- TAB VALIDACIÓN -->
-  <div class="card-body" id="tab-content-0">
-    <label class="form-label">CÓDIGO DEL CLIENTE (8 dígitos)</label>
-    <div class="input-wrap">
-      <span class="input-icon">🔢</span>
-      <input type="text" id="codigo" maxlength="8" placeholder="Ej: 10419071" autocomplete="off" inputmode="numeric">
-    </div>
-
-    <button class="btn btn-primary" id="btnValidar">
-      CONSULTAR CASHLESS
-    </button>
-
-    <div id="resultado"></div>
-
-    <div class="total-info">
-      Total clientes cashless: <strong id="totalClientes">0</strong>
-    </div>
-  </div>
-
-  <!-- TAB GESTIÓN -->
-  <div class="card-body" id="tab-content-1" style="display:none;">
-    <label class="form-label">Agregar Nuevo Código (8 dígitos)</label>
-    <div class="input-wrap">
-      <span class="input-icon">➕</span>
-      <input type="text" id="nuevoCodigo" maxlength="8" placeholder="Ej: 10419071" autocomplete="off" inputmode="numeric">
-    </div>
-    <button class="btn btn-primary" onclick="agregarCodigo()">Agregar Código Cashless</button>
-
-    <div style="margin: 24px 0 12px;">
-      <label class="form-label">Códigos Cashless Registrados</label>
-      <div class="code-list" id="codeList"></div>
-    </div>
-
-    <button class="btn btn-secondary" onclick="limpiarTodo()" style="background:#fee2e2; color:#b91c1c;">
-      🗑️ Limpiar Todos los Códigos
-    </button>
-  </div>
-
-  <div class="card-footer">
-    Sistema de Validación Cashless • Uso Interno Autorizado
+ 
+<div class="page-header">
+  <div class="brand-mark">🦁</div>
+  <div class="brand-text">
+    <h1>Cashless Validator</h1>
+    <p>Consulta si un cliente tiene cashless activo</p>
   </div>
 </div>
-
+ 
+<div class="card">
+  <label class="field-label" for="codigo">Código del cliente (8 dígitos)</label>
+ 
+  <div class="input-wrap">
+    <span class="input-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </span>
+    <input
+      type="text"
+      id="codigo"
+      maxlength="8"
+      placeholder="00000000"
+      autocomplete="off"
+      inputmode="numeric"
+      aria-label="Código cashless de 8 dígitos"
+    >
+  </div>
+ 
+  <button class="btn" id="btnValidar">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    Consultar
+  </button>
+ 
+  <div id="resultado" role="alert" aria-live="polite"></div>
+ 
+  <div class="footer">
+    <span>Sistema interno autorizado</span>
+    <span class="total-pill">
+      <span class="dot"></span>
+      <span id="totalClientes">0</span> clientes activos
+    </span>
+  </div>
+</div>
+ 
 <script>
-// ==================== BASE DE DATOS PERSISTENTE ====================
-let codigosValidos = new Set();
-
-function cargarCodigos() {
-  const guardados = localStorage.getItem('codigosCashless');
-  if (guardados) {
-    codigosValidos = new Set(JSON.parse(guardados));
-  } else {
-    // Códigos de ejemplo
-    codigosValidos = new Set([10419071, 10419073, 10419115, 10419171]);
-    guardarCodigos();
-  }
-  actualizarTotal();
-  renderizarListaCodigos();
-}
-
-function guardarCodigos() {
-  localStorage.setItem('codigosCashless', JSON.stringify([...codigosValidos]));
-  actualizarTotal();
-}
-
-function actualizarTotal() {
-  document.getElementById('totalClientes').textContent = codigosValidos.size;
-}
-
-// ==================== VALIDACIÓN DE 8 DÍGITOS ====================
-function esCodigoValido(codigo) {
-  return /^\d{8}$/.test(codigo);
-}
-
-// ==================== VALIDACIÓN PRINCIPAL ====================
+// ============================================================
+//  BASE DE CÓDIGOS CASHLESS — EDITAR AQUÍ
+//  Agregar o quitar números de 8 dígitos en este arreglo.
+// ============================================================
+const CODIGOS_CASHLESS = new Set([
+  10419071,
+  10419073,
+  10419115,
+  10419171,
+]);
+// ============================================================
+ 
 const elInput = document.getElementById('codigo');
-const elRes = document.getElementById('resultado');
-
-function mostrarResultado(estado, codigo) {
-  elRes.style.display = 'block';
-  elRes.className = estado + ' show';
-  
-  if (estado === 'valido') {
-    elRes.innerHTML = `
-      <div class="res-header">✅ CLIENTE CASHLESS</div>
-      <div class="res-msg">
-        El código <strong>${codigo}</strong> <span style="color:#10b981">está registrado</span> como cliente cashless.
-      </div>
-    `;
-  } else if (estado === 'invalido') {
-    elRes.innerHTML = `
-      <div class="res-header">❌ NO CASHLESS</div>
-      <div class="res-msg">
-        El código <strong>${codigo}</strong> <span style="color:#ef4444">NO está registrado</span> como cliente cashless.
-      </div>
-    `;
-  } else {
-    elRes.innerHTML = `
-      <div class="res-header">⚠️ ERROR</div>
-      <div class="res-msg">${codigo}</div>
-    `;
-  }
+const elRes   = document.getElementById('resultado');
+ 
+document.getElementById('totalClientes').textContent = CODIGOS_CASHLESS.size;
+ 
+function esFormato(codigo) { return /^\d{8}$/.test(codigo); }
+ 
+const ICONOS = {
+  ok:   `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a9e5f" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>`,
+  no:   `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`,
+  warn: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+};
+ 
+function mostrar(tipo, codigo, sub) {
+  const clases = { ok: 'res-valido', no: 'res-invalido', warn: 'res-warn' };
+  const titulos = { ok: 'Cliente cashless', no: 'No cashless', warn: 'Atención' };
+ 
+  elRes.className = clases[tipo] + ' show';
+  elRes.innerHTML = `
+    <div class="res-header">${ICONOS[tipo]} ${titulos[tipo]}</div>
+    ${codigo ? `<div class="res-code">${String(codigo).padStart(8,'0')}</div>` : ''}
+    <div class="res-sub">${sub}</div>
+  `;
 }
-
-function validarCodigo() {
-  let codigo = elInput.value.trim();
-  
-  if (!codigo) {
-    mostrarResultado('warn', 'Por favor ingresa un código');
+ 
+function validar() {
+  const raw = elInput.value.trim();
+ 
+  if (!raw) {
+    mostrar('warn', '', 'Ingresa un código para consultar.');
     return;
   }
-
-  if (!esCodigoValido(codigo)) {
-    mostrarResultado('warn', 'El código debe tener exactamente 8 dígitos numéricos');
+  if (!esFormato(raw)) {
+    mostrar('warn', raw, 'El código debe tener exactamente 8 dígitos numéricos.');
     return;
   }
-
-  const esCashless = codigosValidos.has(Number(codigo));
-  mostrarResultado(esCashless ? 'valido' : 'invalido', codigo);
-
-  // Limpiar input después de validación
-  setTimeout(() => {
-    elInput.value = '';
-    elInput.focus();
-  }, 1200);
+ 
+  const esCashless = CODIGOS_CASHLESS.has(Number(raw));
+  mostrar(
+    esCashless ? 'ok' : 'no',
+    raw,
+    esCashless
+      ? 'Registrado y habilitado para pagos cashless.'
+      : 'Este código no está en la base cashless.'
+  );
+ 
+  setTimeout(() => { elInput.value = ''; elInput.focus(); }, 1500);
 }
-
-// ==================== GESTIÓN DE CÓDIGOS ====================
-function agregarCodigo() {
-  let codigoStr = document.getElementById('nuevoCodigo').value.trim();
-  
-  if (!esCodigoValido(codigoStr)) {
-    alert("❌ El código debe tener exactamente 8 dígitos numéricos");
-    return;
-  }
-
-  const codigoNum = Number(codigoStr);
-
-  if (codigosValidos.has(codigoNum)) {
-    alert("⚠️ Este código ya está registrado");
-    return;
-  }
-
-  codigosValidos.add(codigoNum);
-  guardarCodigos();
-  renderizarListaCodigos();
-  
-  document.getElementById('nuevoCodigo').value = '';
-  alert(`✅ Código ${codigoStr} agregado como cashless`);
-}
-
-function eliminarCodigo(codigo) {
-  if (confirm(`¿Eliminar el código ${codigo} de la lista cashless?`)) {
-    codigosValidos.delete(codigo);
-    guardarCodigos();
-    renderizarListaCodigos();
-  }
-}
-
-function renderizarListaCodigos() {
-  const container = document.getElementById('codeList');
-  container.innerHTML = '';
-
-  const sorted = [...codigosValidos].sort((a, b) => a - b);
-  
-  sorted.forEach(code => {
-    const div = document.createElement('div');
-    div.className = 'code-item';
-    div.innerHTML = `
-      <span style="font-family: 'DM Mono', monospace; font-size: 15px; font-weight: 600;">${code}</span>
-      <button onclick="eliminarCodigo(${code})" style="background:none; border:none; color:#ef4444; font-size:20px; cursor:pointer;">×</button>
-    `;
-    container.appendChild(div);
-  });
-}
-
-function limpiarTodo() {
-  if (confirm("⚠️ ¿Eliminar TODOS los códigos cashless? Esta acción no se puede deshacer.")) {
-    codigosValidos.clear();
-    guardarCodigos();
-    renderizarListaCodigos();
-  }
-}
-
-// ==================== TABS ====================
-function switchTab(tab) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.getElementById(`tab${tab}`).classList.add('active');
-  
-  document.getElementById('tab-content-0').style.display = tab === 0 ? 'block' : 'none';
-  document.getElementById('tab-content-1').style.display = tab === 1 ? 'block' : 'none';
-}
-
-// ==================== INICIALIZACIÓN ====================
-document.getElementById('btnValidar').addEventListener('click', validarCodigo);
-
-elInput.addEventListener('keydown', function(e) {
-  if (e.key === 'Enter') {
-    e.preventDefault();
-    validarCodigo();
-  }
-});
-
-// Solo permitir números
+ 
+document.getElementById('btnValidar').addEventListener('click', validar);
+ 
+elInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); validar(); } });
+ 
 elInput.addEventListener('input', function() {
-  this.value = this.value.replace(/[^0-9]/g, '');
+  this.value = this.value.replace(/\D/g, '');
+  if (this.value.length === 8) validar();
 });
-
-document.getElementById('nuevoCodigo').addEventListener('input', function() {
-  this.value = this.value.replace(/[^0-9]/g, '');
-});
-
-window.addEventListener('load', () => {
-  cargarCodigos();
-  switchTab(0);
-});
+ 
+window.addEventListener('DOMContentLoaded', () => elInput.focus());
 </script>
-
 </body>
 </html>
